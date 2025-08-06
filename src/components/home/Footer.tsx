@@ -36,6 +36,8 @@ const FOOTER_CONFIG = {
       items: [
         { label: "Our Mission", link: "/our-mission" },
         { label: "Sustainability Blog", link: "/blogs" },
+        { label: "Contact Us", link: "/contact" },
+
       ],
     },
     {
@@ -44,14 +46,18 @@ const FOOTER_CONFIG = {
         { label: "Log In", link: "/login" },
         { label: "Sign Up", link: "/signin" },
         { label: "My Cart", link: "/track-orders" },
+        { label: "Bulk Inquiry", link: "/contact" },
+
       ],
     },
     {
       title: "Help & Info",
       items: [
-        { label: "Shipping & Returns", link: "#" },
-        { label: "Contact Us", link: "/contact" },
-        { label: "Privacy Policy", link: "#" },
+        { label: "Shipping Policy", link: "/shipping-policy" },
+        { label: "Privacy Policy", link: "/privacy-policy" },
+        { label: "Returns & Refunds", link: "/returns-refunds" },
+        { label: "Terms of Service", link: "/terms-of-service" },
+
       ],
     },
   ],
@@ -137,7 +143,7 @@ export default function Footer() {
               © {currentYear}, {FOOTER_CONFIG.bottom.companyName}
             </span>
             <span className="block sm:inline sm:ml-2 mt-1 sm:mt-0">
-              designed by{' '}
+              @Designed by{' '}
               <a
                 href="https://www.urlwebwala.com"
                 target="_blank"

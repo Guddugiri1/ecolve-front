@@ -18,10 +18,11 @@ const PRODUCTS = [
     { title: "Tree-Free Toilet Paper", image: product3 },
     { title: "Tree-Free Facial Tissue", image: product4 },
     { title: "Another Facial Tissue", image: product5 },
+    { title: "Another Facial Tissue", image: product5 },
+    { title: "Another Facial Tissue", image: product5 },
+    { title: "Another Facial Tissue", image: product5 },
+
 ];
-
-// ------------------ Custom Hook ------------------
-
 
 // ------------------ Component ------------------
 export default function BestProductsSection() {
@@ -54,11 +55,15 @@ export default function BestProductsSection() {
 
             <div className="flex items-center justify-center relative w-full max-w-7xl mx-auto">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4 w-full">
-                    {/* Left Arrow */}
+                    {/* --- Left Arrow (Updated) --- */}
                     <button
                         onClick={handlePrev}
                         disabled={isPrevDisabled}
-                        className="absolute left-0 top-[44%] transform -translate-y-1/2 z-10 bg-accent text-white p-3 rounded-full disabled:opacity-50 transition-colors duration-200"
+                        className="absolute left-0 top-[44%] transform -translate-y-1/2 z-10 
+                                   text-white p-3 rounded-full disabled:opacity-50 
+                                   bg-gradient-to-b from-[#13d3ff] to-[#0099CC] 
+                                   hover:from-[#FEB16D] hover:to-[#F47C3F]
+                                   transition-all duration-300"
                         aria-label="Previous Product"
                     >
                         <FaArrowLeft className="w-5 h-5" />
@@ -71,14 +76,18 @@ export default function BestProductsSection() {
                         </div>
                     ))}
 
-                    {/* Right Arrow */}
+                    {/* --- Right Arrow (Updated) --- */}
                     <button
                         onClick={handleNext}
                         disabled={isNextDisabled}
-                        className="absolute right-0 top-[44%] transform -translate-y-1/2 z-10 bg-accent text-white p-3 rounded-full disabled:opacity-50 transition-colors duration-200"
+                        className="absolute right-0 top-[44%] transform -translate-y-1/2 z-10 
+                                   text-white p-3 rounded-full disabled:opacity-50 
+                                   bg-gradient-to-b from-[#13d3ff] to-[#0099CC] 
+                                   hover:from-[#FEB16D] hover:to-[#F47C3F]
+                                   transition-all duration-300"
                         aria-label="Next Product"
                     >
-                        <FaArrowRight className="w-5 h-5"  />
+                        <FaArrowRight className="w-5 h-5" />
                     </button>
                 </div>
             </div>

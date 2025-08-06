@@ -25,6 +25,22 @@ const products = [
         title: "Eco-Friendly Palm Leaf Plates",
         image: product4,
     },
+    {
+        title: "Eco-Friendly Palm Leaf Plates",
+        image: product4,
+    },
+    {
+        title: "Eco-Friendly Palm Leaf Plates",
+        image: product4,
+    },
+    {
+        title: "Eco-Friendly Palm Leaf Plates",
+        image: product4,
+    },
+    {
+        title: "Eco-Friendly Palm Leaf Plates",
+        image: product4,
+    },
 ];
 
 export default function CompostableProducts() {
@@ -35,7 +51,6 @@ export default function CompostableProducts() {
     const productsPerPageMedium = 2; // 2 products per page on medium (640px-1023px)
     const productsPerPageDesktop = 4; // 4 products per page on desktop (≥1024px)
 
-    // Handle responsive products per page
     useEffect(() => {
         const handleResize = () => {
             const width = window.innerWidth;
@@ -47,7 +62,7 @@ export default function CompostableProducts() {
                 setScreenSize("desktop");
             }
         };
-        handleResize(); // Initial check
+        handleResize();
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
     }, []);
@@ -56,8 +71,8 @@ export default function CompostableProducts() {
         screenSize === "mobile"
             ? productsPerPageMobile
             : screenSize === "medium"
-            ? productsPerPageMedium
-            : productsPerPageDesktop;
+                ? productsPerPageMedium
+                : productsPerPageDesktop;
 
     const handlePrev = () => {
         if (currentPage > 0) {
@@ -76,18 +91,19 @@ export default function CompostableProducts() {
 
     return (
         <section className="pb-10 bg-background relative overflow-hidden">
-            {/* Title */}
-            {/* <SectionTitle title="The very best of our awesome range" /> */}
-
             {/* Carousel Area */}
             <div className="flex items-center justify-center relative w-full max-w-7xl mx-auto">
                 {/* Products Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4 w-full">
-                    {/* Left Arrow */}
+                    {/* Left Arrow - UPDATED */}
                     <button
                         onClick={handlePrev}
                         disabled={currentPage === 0}
-                        className="absolute left-0 top-[44%] transform -translate-y-1/2 z-10 bg-accent text-white p-3 rounded-full disabled:opacity-50 transition-colors duration-200"
+                        className="absolute left-0 top-[44%] transform -translate-y-1/2 z-10 
+                                   text-white p-3 rounded-full disabled:opacity-50 
+                                   bg-gradient-to-b from-[#13d3ff] to-[#0099CC] 
+                                   hover:from-[#FEB16D] hover:to-[#F47C3F] 
+                                   transition-all duration-300"
                         aria-label="Previous Product"
                     >
                         <FaArrowLeft className="w-5 h-5" />
@@ -103,11 +119,15 @@ export default function CompostableProducts() {
                         </div>
                     ))}
 
-                    {/* Right Arrow */}
+                    {/* Right Arrow - UPDATED */}
                     <button
                         onClick={handleNext}
                         disabled={(currentPage + 1) * productsPerPage >= products.length}
-                        className="absolute right-0 top-[44%] transform -translate-y-1/2 z-10 bg-accent text-white p-3 rounded-full disabled:opacity-50 transition-colors duration-200"
+                        className="absolute right-0 top-[44%] transform -translate-y-1/2 z-10 
+                                   text-white p-3 rounded-full disabled:opacity-50 
+                                   bg-gradient-to-b from-[#13d3ff] to-[#0099CC] 
+                                   hover:from-[#FEB16D] hover:to-[#F47C3F] 
+                                   transition-all duration-300"
                         aria-label="Next Product"
                     >
                         <FaArrowRight className="w-5 h-5" />

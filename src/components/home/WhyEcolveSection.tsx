@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, Leaf, ShieldCheck, Users, Globe } from "lucide-react";
 
-import thumbnail from "../../../public/home/profile.jpeg";
+import whyImage from "../../../public/home/why.png";
 
 const faqData = [
   {
@@ -35,46 +35,59 @@ const faqData = [
   },
 ];
 
+const whyChooseFeatures = [
+  {
+    icon: Leaf,
+    text: "Eco-Conscious Manufacturing: Utilizing materials like sugarcane bagasse and areca palm leaves."
+  },
+  {
+    icon: ShieldCheck,
+    text: "Quality Assurance: Rigorous testing to ensure product durability and safety."
+  },
+  {
+    icon: Users,
+    text: "Customer-Centric Approach: Tailored solutions to meet specific client requirements."
+  },
+  {
+    icon: Globe,
+    text: "Community Engagement: Active participation in environmental awareness and sustainability initiatives."
+  }
+];
+
 export default function WhyEcoSoul() {
   return (
     <>
-      <section className="bg-accent py-10">
+      <section className="bg-gradient-to-b from-[#FFE8D6] to-[#FFD1A9] py-10">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Why Ecolve</h2>
-            <p className="text-lg leading-relaxed">
-              Plastic has infiltrated every aspect of our daily lives, appearing in nearly
-              everything we use. Recognizing this as a major threat to environmental
-              well-being, we are dedicated to substituting single-use plastic with
-              sustainable alternatives. At EcoSoul, our mission goes beyond merely selling
-              products. We firmly believe that even small actions can make a significant
-              impact, and sustainability starts right at home.
-            </p>
+          <div className="text-gray-800">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-b from-[#13d3ff] to-[#0099CC] text-transparent bg-clip-text">
+              Why Choose Ecolve Industries?
+            </h2>
+
+            <ul className="space-y-4 text-lg">
+              {whyChooseFeatures.map((feature, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <feature.icon className="w-6 h-6 text-orange-600 mt-1 flex-shrink-0" />
+                  <span>{feature.text}</span>
+                </li>
+              ))}
+            </ul>
+
           </div>
+
           <motion.div
             whileHover={{ scale: 1.03 }}
             transition={{ type: "spring", stiffness: 300 }}
-            className="relative w-full h-64 md:h-80 lg:h-96 rounded-lg overflow-hidden shadow-lg"
+            className="relative w-full h-80 md:h-96 rounded-2xl overflow-hidden"
           >
             <Image
-              src={thumbnail}
-              alt="Co-Founders at EcoSoul"
+              src={whyImage}
+              alt="Illustration of eco-friendly practices"
               fill
-              className="object-cover"
+              className="object-contain"
             />
-            <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-              <button className="bg-white/80 backdrop-blur-sm text-black p-4 rounded-full shadow-lg hover:bg-white transition">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M7 6v12l10-6z" />
-                </svg>
-              </button>
-            </div>
           </motion.div>
+
         </div>
       </section>
       <FaqSection />
@@ -86,7 +99,7 @@ function FaqSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-3xl px-[2px] font-bold text-center bg-gradient-to-b from-[#99FFF6] to-[#0099CC] text-transparent bg-clip-text">
           Frequently Asked Questions
