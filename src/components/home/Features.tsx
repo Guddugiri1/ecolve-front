@@ -7,10 +7,10 @@ import { CheckCircle, Percent, Repeat, Users, ShieldCheck, RotateCcw } from "luc
 const IconGradient = () => (
   <svg width="0" height="0" style={{ position: 'absolute' }}>
     <defs>
-      <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="promise-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
         {/* Your desired gradient colors */}
-        <stop offset="0%" stopColor="#99FFF6" />
-        <stop offset="100%" stopColor="#0099CC" />
+        <stop offset="0%" stopColor="#FEB16D" />
+        <stop offset="100%" stopColor="#F47C3F" />
       </linearGradient>
     </defs>
   </svg>
