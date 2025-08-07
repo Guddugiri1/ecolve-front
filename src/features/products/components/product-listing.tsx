@@ -61,7 +61,7 @@ interface Product {
 }
 
 const ProductListing: React.FC = () => {
-  const { data: productListData, isFetching: isLoading, error } :any= useGetProducts();
+  const { data: productListData, isFetching: isLoading, error }: any = useGetProducts();
 
   const {
     currentPage,
